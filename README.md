@@ -13,8 +13,9 @@ npm run dev
 
 ## Usage
 
+- `public/index.php` is the entry page. PHP renders the initial HTML, then `src/main.ts` takes over.
 - Write your frontend in `src/`.
-- Put your PHP files in `public/`, and call them from TypeScript:
+- Put your other PHP files in `public/` too, and call them from TypeScript:
 
 ```ts
 const res = await fetch('/api/counter.php');
@@ -41,11 +42,17 @@ The sample API stores its SQLite database one level above the document root, so 
 
 ## How it works
 
-`vite-plugin-php-wasm.js` passes requests for URLs ending in `.php` to PHP. Vite handles everything else. The plugin is only active in the dev server.
+`vite-plugin-php-wasm.js` does two things:
+
+- **Dev server**: passes `/` and URLs ending in `.php` to PHP. Vite handles everything else.
+- **Build**: hides the PHP code in `public/index.php`, lets Vite bundle the page as if it were `index.html`, then restores the code and writes `dist/index.php`.
+
+If `public/index.php` does not exist, a regular `index.html` in the project root is used instead.
 
 ## Limitations
 
-- Only URLs ending in `.php` reach PHP. Front controller routing, as used by Laravel, is not supported.
+- Only `/` and URLs ending in `.php` reach PHP. Front controller routing, as used by Laravel, is not supported.
+- Only `public/index.php` is processed by Vite. Other `.php` files are copied to `dist/` as they are.
 - File locking is stubbed (`fs-ext-stub`), because native modules may not load on StackBlitz. Do not write to the same SQLite file from multiple processes.
 - Sessions are lost when the dev server restarts.
 - The dev server is for development only.
