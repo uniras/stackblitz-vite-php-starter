@@ -1,0 +1,23 @@
+{
+  "name": "stackblitz-vite-php-starter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build"
+  },
+  "devDependencies": {
+    "@php-wasm/node": "3",
+    "@php-wasm/universal": "3",
+    "@types/node": "24",
+    "fs-ext-extra-prebuilt": "file:./fs-ext-stub",
+    "typescript": "5",
+    "vite": "7"
+  },
+  "overrides": {
+    "fs-ext-extra-prebuilt": "$fs-ext-extra-prebuilt"
+  },
+  "stackblitz": {
+    "startCommand": "npm run dev"
+  }
+}
